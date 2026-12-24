@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pusula Danışmanlık (örnek site) — Eymen Studio</title>
+<meta name="description" content="Eymen Studio tarafından hazırlanmış örnek kurumsal site.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<style>
+:root{--lacivert:#0b1f3f;--mavi:#1f5eff;--buz:#edf2fb;--cizgi:#cdd8ec;--gri:#4b5c7a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Calibri,"Segoe UI",sans-serif;font-size:18px;color:var(--lacivert);background:#fff;line-height:1.6}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--mavi);outline-offset:3px}
+.demo{background:#000;color:#fff;font:14px "Segoe UI",sans-serif;padding:10px 5%;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.demo :focus-visible{outline-color:#fff}
+.ic{max-width:1140px;margin:auto;padding-inline:5%}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-block:20px}
+.logo{font-family:Cambria,Georgia,serif;font-weight:700;font-size:1.35rem;display:flex;gap:10px;align-items:center}
+.logo svg{width:30px}
+.bar nav{display:flex;gap:26px;flex-wrap:wrap}
+.bar nav a{text-decoration:none;padding:8px 0}
+.bar nav a:hover{color:var(--mavi)}
+.acilis{background:var(--lacivert);color:#fff}
+.acilis .ic{display:grid;grid-template-columns:1.25fr 1fr;gap:50px;align-items:center;padding-block:90px}
+h1,h2{font-family:Cambria,Georgia,serif;line-height:1.12;letter-spacing:-.015em}
+h1{font-size:clamp(2.4rem,5.2vw,4.1rem);margin-bottom:20px}
+h2{font-size:clamp(1.9rem,3.6vw,2.7rem);margin-bottom:16px}
+.acilis p{color:#cbd7ee;font-size:1.2rem;max-width:520px;margin-bottom:30px}
+.dugme{display:inline-block;background:var(--mavi);color:#fff;border:0;border-radius:4px;text-decoration:none;font-weight:700;padding:14px 26px;cursor:pointer}
+.dugme:hover{background:#1648cc}
+.acilis svg{width:100%;max-width:370px;justify-self:end}
+#ibre{transform-origin:200px 200px;transition:transform .3s ease-out}
+.blok{padding-block:88px}
+.hiz{display:grid;grid-template-columns:1fr 2fr;gap:50px}
+.liste{border-top:2px solid var(--lacivert)}
+.liste details{border-bottom:1px solid var(--cizgi)}
+.liste summary{cursor:pointer;font-size:1.3rem;font-weight:700;padding:20px 0;list-style:none;display:flex;justify-content:space-between}
+.liste summary::-webkit-details-marker{display:none}
+.liste summary::after{content:"+";color:var(--mavi)}
+.liste details[open] summary::after{content:"−"}
+.liste p{padding-bottom:22px;color:var(--gri);max-width:580px}
+.buz{background:var(--buz)}
+.adim{display:grid;grid-template-columns:repeat(3,1fr);gap:34px;margin-top:36px}
+.adim h3{font-size:1.2rem;border-top:4px solid var(--mavi);padding-top:16px;margin-bottom:6px}
+.adim p,.iki p{color:var(--gri)}
+.iki{display:grid;grid-template-columns:1fr 1.2fr;gap:60px}
+form{display:grid;gap:16px}
+label{display:grid;gap:5px;font-weight:700}
+input,select,textarea{border:1px solid #8c9cbb;border-radius:4px;padding:12px;font-weight:400;background:#fff;width:100%}
+textarea{min-height:110px;resize:vertical}
+form .dugme{justify-self:start}
+form p{min-height:1.6em;font-weight:700}
+footer{border-top:1px solid var(--cizgi);padding:28px 5%;text-align:center;color:var(--gri)}
+@media(max-width:800px){.acilis .ic,.hiz,.adim,.iki{grid-template-columns:1fr}.acilis .ic{padding-block:60px}.acilis svg{max-width:220px;justify-self:start}.blok{padding-block:60px}.hiz,.iki{gap:26px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#ibre{transition:none}}
+</style>
+</head>
+<body>
+<div class="demo"><span>Örnek site. Şirket ve bilgiler kurgudur.</span><a href="../index.html#portfolyo">Eymen Studio'ya dön</a></div>
+<header class="ic bar">
+  <span class="logo"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="#0b1f3f" stroke-width="3"/><path d="M20 7l5 13-5 13-5-13z" fill="#1f5eff"/></svg>Pusula Danışmanlık</span>
+  <nav aria-label="Ana menü"><a href="#hizmet">Hizmetler</a><a href="#yontem">Yöntem</a><a href="#gorusme">Ön görüşme</a></nav>
+</header>
+<main>
+<div class="acilis"><div class="ic">
+  <div>
+    <h1>Büyürken yönünüzü kaybetmeyin.</h1>
+    <p>Aile işletmeleri ve küçük ekipler için finans, süreç ve insan kaynağı danışmanlığı.</p>
+    <a class="dugme" href="#gorusme">Ön görüşme isteyin</a>
+  </div>
+  <svg viewBox="0 0 400 400" aria-hidden="true">
+    <circle cx="200" cy="200" r="190" fill="none" stroke="#3b5688" stroke-width="2"/>
+    <circle cx="200" cy="200" r="166" fill="none" stroke="#7d97c9" stroke-width="14" stroke-dasharray="2 24.07"/>
+    <circle cx="200" cy="200" r="118" fill="#13305f"/>
+    <g id="ibre"><path d="M200 60l26 140h-52z" fill="#1f5eff"/><path d="M200 340l26-140h-52z" fill="#fff"/></g>
+    <circle cx="200" cy="200" r="10" fill="#0b1f3f"/>
+  </svg>
+</div></div>
+<section class="ic blok hiz" id="hizmet">
+  <h2>Üç konuda yanınızdayız</h2>
+  <div class="liste">
+    <details open><summary>Finans düzeni</summary><p>Nakit akışını görünür hâle getirir, aylık takip edebileceğiniz sade bir tablo kurarız.</p></details>
+    <details><summary>Süreç tasarımı</summary><p>Siparişten teslimata kadar kimin neyi ne zaman yaptığını yazılı ve ölçülebilir yaparız.</p></details>
+    <details><summary>İnsan kaynağı</summary><p>Görev tanımlarını, işe alım adımlarını ve yeni gelenin ilk ayını birlikte planlarız.</p></details>
+  </div>
+</section>
+<section class="buz" id="yontem"><div class="ic blok">
+  <h2>Çalışma şeklimiz</h2>
+  <div class="adim">
+    <div><h3>Dinleriz</h3><p>İşletmenizi yerinde görür, ekibinizle konuşuruz.</p></div>
+    <div><h3>Önceliklendiririz</h3><p>En çok etki edecek üç işi seçer, takvime bağlarız.</p></div>
+    <div><h3>Birlikte uygularız</h3><p>Rapor bırakıp gitmeyiz; her hafta ilerlemeye bakarız.</p></div>
+  </div>
+</div></section>
+<section class="ic blok iki" id="gorusme">
+  <div><h2>Yarım saatlik ön görüşme</h2><p>Konuyu kısaca yazın, uygun danışman sizinle iletişime geçsin.</p></div>
+  <form id="f">
+    <label>Adınız<input name="ad" autocomplete="name" required></label>
+    <label>E-posta<input name="eposta" type="email" autocomplete="email" required></label>
+    <label>Konu<select name="konu"><option>Finans düzeni</option><option>Süreç tasarımı</option><option>İnsan kaynağı</option></select></label>
+    <label>Kısaca anlatın<textarea name="mesaj" required></textarea></label>
+    <button class="dugme">Görüşme iste</button>
+    <p role="status" id="s"></p>
+  </form>
+</section>
+</main>
+<footer>Pusula Danışmanlık, Eymen Studio'nun hazırladığı bir örnek sitedir.</footer>
+<script>
+// Pusula iğnesi sayfa kaydıkça döner.
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  addEventListener('scroll', function () {
+    document.getElementById('ibre').style.transform = 'rotate(' + scrollY / 6 + 'deg)';
+  }, { passive: true });
+}
+document.getElementById('f').onsubmit = function (e) {
+  e.preventDefault();
+  document.getElementById('s').textContent = 'Form çalışıyor. Bu bir örnek olduğu için mesaj gönderilmedi.';
+};
+</script>
+</body>
+</html>

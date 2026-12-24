@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deniz A., illüstratör (örnek site) — Eymen Studio</title>
+<meta name="description" content="Eymen Studio tarafından hazırlanmış örnek kişisel portfolyo.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<style>
+:root{--pembe:#ff5fa2;--mavi:#2336d9;--nane:#a8f0d1;--siyah:#14121f}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Century Gothic","Segoe UI",sans-serif;background:var(--mavi);color:#fff;line-height:1.6}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--nane);outline-offset:4px}
+.demo{background:#000;color:#fff;font:14px "Segoe UI",sans-serif;padding:10px 5%;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header{padding:80px 5% 60px;max-width:1300px;margin:auto}
+h1{font-size:clamp(3rem,11vw,9rem);line-height:.92;letter-spacing:-.05em;font-weight:700;margin-bottom:28px}
+h1 em{font-style:normal;color:#ff94c1}
+header p{font-size:1.2rem;max-width:540px}
+main{padding:0 5% 90px;max-width:1300px;margin:auto}
+.galeri{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
+.is{grid-column:span 2;background:none;border:0;text-align:left}
+.is.genis{grid-column:span 4}
+.is svg{display:block;width:100%;height:320px;border-radius:14px;transition:transform .35s}
+.is:hover svg{transform:translateY(-6px)}
+.is span{display:block;padding:12px 2px 18px;font-weight:700}
+.hak{background:var(--nane);color:var(--siyah);border-radius:14px;padding:48px;margin-top:60px;display:grid;grid-template-columns:1fr 1.4fr;gap:40px}
+.hak h2{font-size:clamp(1.8rem,4vw,2.8rem);line-height:1.08;letter-spacing:-.03em}
+.hak p{margin-bottom:16px}
+.hak a{font-weight:700}
+dialog{margin:auto;border:0;border-radius:14px;padding:0;background:var(--siyah);color:#fff;width:min(920px,92vw)}
+dialog::backdrop{background:rgba(10,8,30,.82)}
+dialog svg{display:block;width:100%;height:min(62vh,560px)}
+.alt{display:flex;gap:12px;align-items:center;padding:16px 20px;flex-wrap:wrap}
+.alt b{margin-right:auto}
+.alt button{background:none;border:2px solid #fff;border-radius:99px;padding:8px 18px;min-height:44px}
+.alt button:hover{background:#fff;color:var(--siyah)}
+footer{padding:0 5% 34px;text-align:center}
+@media(max-width:760px){header{padding-top:54px}.is,.is.genis{grid-column:1/-1}.is svg{height:250px}.hak{grid-template-columns:1fr;padding:30px 24px;gap:18px}}
+@media(prefers-reduced-motion:reduce){.is svg{transition:none}}
+</style>
+</head>
+<body>
+<div class="demo"><span>Örnek site. Kişi ve işler kurgudur.</span><a href="../index.html#portfolyo">Eymen Studio'ya dön</a></div>
+<header>
+  <h1>Deniz <em>çizer.</em></h1>
+  <p>Kitap kapakları, afişler ve ambalajlar için renkli, geometrik illüstrasyonlar.</p>
+</header>
+<main>
+  <div class="galeri" id="galeri">
+    <button class="is genis" type="button" aria-haspopup="dialog"><svg viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#ff5fa2" d="M0 0h800v400H0z"/><circle cx="560" cy="170" r="110" fill="#ffd84d"/><path d="M0 400l220-240 150 150 130-120 300 210z" fill="#2336d9"/><path d="M0 400l130-130 190 130z" fill="#14121f"/><path d="M430 400l170-120 200 120z" fill="#a8f0d1"/></svg><span>Akşam Dağları, afiş</span></button>
+    <button class="is" type="button" aria-haspopup="dialog"><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#a8f0d1" d="M0 0h400v400H0z"/><path d="M200 60c90 60 90 220 0 280-90-60-90-220 0-280z" fill="#14121f"/><path d="M200 110v230M200 180l45-34M200 180l-45-34M200 240l52-38M200 240l-52-38" stroke="#a8f0d1" stroke-width="8" fill="none"/></svg><span>Yaprak, ambalaj</span></button>
+    <button class="is" type="button" aria-haspopup="dialog"><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#ffd84d" d="M0 0h400v400H0z"/><path d="M80 220a120 120 0 0 1 240 0v100H80z" fill="#ff5fa2"/><circle cx="155" cy="220" r="26" fill="#fff"/><circle cx="245" cy="220" r="26" fill="#fff"/><circle cx="160" cy="224" r="11" fill="#14121f"/><circle cx="250" cy="224" r="11" fill="#14121f"/><path d="M165 275q35 26 70 0" stroke="#14121f" stroke-width="9" fill="none" stroke-linecap="round"/></svg><span>Mahcup, karakter</span></button>
+    <button class="is genis" type="button" aria-haspopup="dialog"><svg viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#14121f" d="M0 0h800v400H0z"/><g fill="#ff5fa2"><path d="M90 140h110v260H90z"/><path d="M440 90h120v310H440z"/></g><g fill="#a8f0d1"><path d="M210 210h100v190H210z"/><path d="M570 180h140v220H570z"/></g><path d="M320 60h110v340H320z" fill="#ffd84d"/><g fill="#14121f"><path d="M345 95h22v30h-22zM385 95h22v30h-22zM345 155h22v30h-22zM385 155h22v30h-22zM465 130h26v30h-26zM510 130h26v30h-26zM115 180h22v30h-22zM155 180h22v30h-22z"/></g><circle cx="670" cy="80" r="34" fill="#fff"/></svg><span>Uykusuz Şehir, kitap kapağı</span></button>
+  </div>
+  <section class="hak">
+    <h2>Projeniz için bir çizim mi lazım?</h2>
+    <div><p>Deniz bir fikri önce üç küçük eskizle anlatır, seçtiğiniz yönü birlikte tamamlar.</p><p>Gerçek bir sitede burada iletişim bilgileri ve sosyal medya bağlantıları olurdu.</p></div>
+  </section>
+</main>
+<footer>Eymen Studio'nun hazırladığı bir örnek sitedir.</footer>
+<dialog id="d" aria-labelledby="ad"><div id="resim"></div><div class="alt"><b id="ad"></b><button type="button" id="geri">Önceki</button><button type="button" id="ileri">Sonraki</button><button type="button" id="kapat">Kapat</button></div></dialog>
+<script>
+var isler = Array.prototype.slice.call(document.querySelectorAll('.is'));
+var d = document.getElementById('d'), no = 0;
+function goster(i) {
+  no = (i + isler.length) % isler.length;
+  document.getElementById('resim').replaceChildren(isler[no].querySelector('svg').cloneNode(true));
+  document.getElementById('ad').textContent = isler[no].querySelector('span').textContent;
+}
+isler.forEach(function (b, i) { b.onclick = function () { goster(i); d.showModal(); }; });
+document.getElementById('geri').onclick = function () { goster(no - 1); };
+document.getElementById('ileri').onclick = function () { goster(no + 1); };
+document.getElementById('kapat').onclick = function () { d.close(); };
+d.onclick = function (e) { if (e.target === d) d.close(); };
+d.addEventListener('keydown', function (e) {
+  if (e.key === 'ArrowRight') goster(no + 1);
+  if (e.key === 'ArrowLeft') goster(no - 1);
+});
+</script>
+</body>
+</html>

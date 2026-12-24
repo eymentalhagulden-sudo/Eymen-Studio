@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Limon Kafe (örnek site) — Eymen Studio</title>
+<meta name="description" content="Eymen Studio tarafından hazırlanmış örnek kafe sitesi.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<style>
+:root{--koyu:#12372a;--yesil:#1f5a44;--limon:#ffe14d;--acik:#f1f7ef;--beyaz:#fff;--yazi:#234c3c}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{font-family:"Trebuchet MS","Segoe UI",sans-serif;background:var(--acik);color:var(--koyu);line-height:1.6}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--yesil);outline-offset:3px}
+.demo{background:#000;color:#fff;font:14px "Segoe UI",sans-serif;padding:10px 5%;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.demo :focus-visible{outline-color:#fff}
+.ust{background:var(--limon);padding:22px max(5%,calc((100% - 1160px)/2)) 0;overflow:hidden}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;max-width:1160px;margin:auto}
+.logo{font-weight:700;font-size:1.4rem}
+.bar nav{display:flex;gap:22px}
+.bar nav a{text-decoration:none;font-weight:700;padding:8px 0}
+.bar nav a:hover{text-decoration:underline;text-underline-offset:5px}
+.acilis{max-width:1160px;margin:auto;display:grid;grid-template-columns:1.1fr 1fr;align-items:end;gap:20px}
+.acilis div{padding:70px 0 90px}
+h1{font-size:clamp(2.8rem,7vw,5.6rem);line-height:.98;letter-spacing:-.03em;margin-bottom:22px}
+.acilis p{font-size:1.15rem;max-width:420px;margin-bottom:28px}
+.dugme{display:inline-block;background:var(--koyu);color:var(--beyaz);text-decoration:none;font-weight:700;border:0;border-radius:99px;padding:14px 28px;cursor:pointer}
+.dugme:hover{background:var(--yesil)}
+.acilis svg{width:100%;max-width:480px;justify-self:end;display:block}
+section{padding:84px max(5%,calc((100% - 1160px)/2))}
+h2{font-size:clamp(2rem,4vw,3rem);letter-spacing:-.02em;line-height:1.1;margin-bottom:14px}
+.filtre{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 30px}
+.filtre button{border:2px solid var(--koyu);background:none;border-radius:99px;padding:9px 20px;min-height:44px;font-weight:700;cursor:pointer}
+.filtre button[aria-pressed=true]{background:var(--koyu);color:var(--beyaz)}
+.menu{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:0 60px}
+.menu li{display:grid;grid-template-columns:1fr auto;padding:18px 0;border-bottom:2px dotted #9dbdae}
+.menu li[hidden]{display:none}
+.menu b{font-size:1.1rem}
+.menu span{font-weight:700}
+.menu p{grid-column:1/-1;color:var(--yazi);font-size:.95rem}
+.koyu{background:var(--koyu);color:var(--beyaz)}
+.iki{display:grid;grid-template-columns:1fr 1.1fr;gap:60px}
+.iki dl{display:grid;grid-template-columns:auto 1fr;gap:10px 24px;margin-top:20px}
+.iki dt{color:var(--limon);font-weight:700}
+form{background:var(--beyaz);color:var(--koyu);border-radius:22px;padding:30px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+form label{display:grid;gap:5px;font-weight:700;font-size:.92rem}
+form input,form select{border:2px solid #b9d0c4;border-radius:10px;padding:11px;width:100%;background:#fff;font-weight:400;min-height:48px}
+form .tam{grid-column:1/-1}
+form p{min-height:1.6em;font-weight:700}
+footer{padding:28px 5%;text-align:center;color:var(--yazi)}
+@media(max-width:780px){.acilis,.iki,.menu{grid-template-columns:1fr}.acilis div{padding:50px 0 10px}.acilis svg{max-width:320px;justify-self:center}section{padding-block:60px}}
+@media(max-width:440px){form{grid-template-columns:1fr;padding:22px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="demo"><span>Örnek site. İşletme, menü ve adres kurgudur.</span><a href="../index.html#portfolyo">Eymen Studio'ya dön</a></div>
+<header class="ust">
+  <div class="bar"><span class="logo">Limon Kafe</span><nav aria-label="Ana menü"><a href="#menu">Menü</a><a href="#yer">Rezervasyon</a></nav></div>
+  <div class="acilis">
+    <div>
+      <h1>Güne ekşi bir mola.</h1>
+      <p>Taze sıkılmış limonata, günlük kekler ve acele etmeyen bir köşe.</p>
+      <a class="dugme" href="#yer">Masa ayırt</a>
+    </div>
+    <svg viewBox="0 0 400 360" aria-hidden="true">
+      <path d="M110 100h180l-22 260H132z" fill="#fff"/>
+      <path d="M118 170h164l-16 190H134z" fill="#f6b800"/>
+      <circle cx="292" cy="98" r="66" fill="#12372a"/><circle cx="292" cy="98" r="57" fill="#fff"/><circle cx="292" cy="98" r="50" fill="#ffd21f"/>
+      <g stroke="#fff" stroke-width="5"><path d="M292 48v100M242 98h100M257 63l70 70M327 63l-70 70"/></g>
+      <path d="M176 10l18 300" stroke="#12372a" stroke-width="12" stroke-linecap="round"/>
+      <g fill="#fff" opacity=".55"><rect x="150" y="200" width="44" height="44" rx="8" transform="rotate(12 172 222)"/><rect x="206" y="236" width="44" height="44" rx="8" transform="rotate(-14 228 258)"/></g>
+      <path d="M96 150c-50-10-70-50-62-90 42 4 68 40 62 90z" fill="#1f5a44"/>
+    </svg>
+  </div>
+</header>
+<main>
+<section id="menu">
+  <h2>Menü</h2>
+  <div class="filtre" role="group" aria-label="Menüyü filtrele">
+    <button type="button" data-f="" aria-pressed="true">Hepsi</button>
+    <button type="button" data-f="soguk" aria-pressed="false">Soğuk</button>
+    <button type="button" data-f="sicak" aria-pressed="false">Sıcak</button>
+    <button type="button" data-f="tatli" aria-pressed="false">Tatlı</button>
+  </div>
+  <ul class="menu">
+    <li data-t="soguk"><b>Ev limonatası</b><span>90 TL</span><p>Nane ve az şekerle, sipariş üzerine.</p></li>
+    <li data-t="soguk"><b>Çilekli limonata</b><span>105 TL</span><p>Taze çilek püresiyle.</p></li>
+    <li data-t="soguk"><b>Soğuk demleme</b><span>110 TL</span><p>12 saat demlenmiş filtre kahve.</p></li>
+    <li data-t="sicak"><b>Türk kahvesi</b><span>75 TL</span><p>Yanında limonlu lokumla.</p></li>
+    <li data-t="sicak"><b>Latte</b><span>115 TL</span><p>Çift shot espresso, ipeksi süt.</p></li>
+    <li data-t="sicak"><b>Adaçayı</b><span>70 TL</span><p>Limon dilimi ve balla.</p></li>
+    <li data-t="tatli"><b>Limonlu cheesecake</b><span>140 TL</span><p>Her sabah taze.</p></li>
+    <li data-t="tatli"><b>Haşhaşlı kek</b><span>95 TL</span><p>Limon sosuyla servis edilir.</p></li>
+  </ul>
+</section>
+<div class="koyu"><section id="yer" class="iki">
+  <div>
+    <h2>Masanız hazır olsun</h2>
+    <p>Dört kişiden kalabalıksanız önceden haber verin, masaları birleştirelim.</p>
+    <dl><dt>Hafta içi</dt><dd>08.00 - 21.00</dd><dt>Hafta sonu</dt><dd>09.00 - 23.00</dd><dt>Adres</dt><dd>Örnek Mahallesi, Çınar Sokak 12</dd></dl>
+  </div>
+  <form id="f">
+    <label class="tam">Adınız<input name="ad" autocomplete="name" required></label>
+    <label>Tarih<input name="tarih" type="date" required></label>
+    <label>Saat<input name="saat" type="time" min="08:00" max="22:00" required></label>
+    <label class="tam">Kaç kişi?<select name="kisi"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5 veya daha fazla</option></select></label>
+    <button class="dugme tam">Rezervasyon iste</button>
+    <p class="tam" role="status" id="s"></p>
+  </form>
+</section></div>
+</main>
+<footer>Limon Kafe, Eymen Studio'nun hazırladığı bir örnek sitedir.</footer>
+<script>
+var dugmeler = document.querySelectorAll('.filtre button');
+dugmeler.forEach(function (b) {
+  b.onclick = function () {
+    dugmeler.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+    document.querySelectorAll('.menu li').forEach(function (l) { l.hidden = !!b.dataset.f && l.dataset.t !== b.dataset.f; });
+  };
+});
+var f = document.getElementById('f'), d = new Date();
+f.tarih.min = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+f.onsubmit = function (e) {
+  e.preventDefault();
+  document.getElementById('s').textContent = 'Form çalışıyor. Bu bir örnek olduğu için rezervasyon gönderilmedi.';
+};
+</script>
+</body>
+</html>
