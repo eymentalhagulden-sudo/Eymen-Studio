@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rota Oto Servis (örnek site) — Eymen Studio</title>
+<meta name="description" content="Eymen Studio tarafından hazırlanmış örnek oto servis sitesi. Belirtiye göre hizmet bulma.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<style>
+:root{--petrol:#0b4f54;--koyu:#08333a;--acik:#dff0ee;--isik:#c6f24e;--yazi:#0b2b30;--soluk:#41646a;--cizgi:#a9c9c7}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Verdana,"Segoe UI",sans-serif;background:var(--acik);color:var(--yazi);line-height:1.6;font-size:.98rem}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--koyu);outline-offset:3px}
+.demo{background:#000;color:#fff;font:14px "Segoe UI",sans-serif;padding:10px 5%;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.koyu :focus-visible,.demo :focus-visible{outline-color:var(--isik)}
+.kap{max-width:1140px;margin:auto;padding-inline:24px}
+.koyu{background:var(--petrol);color:#fff;overflow:hidden}
+.ust{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-block:20px;flex-wrap:wrap}
+.logo{font-weight:700;font-size:1.25rem}
+.ara{background:var(--isik);color:var(--koyu);font-weight:700;text-decoration:none;padding:12px 22px;border-radius:99px}
+.ara:hover{background:#d9ff6e}
+.acilis{padding-block:60px 0;display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:end}
+.acilis div{padding-bottom:70px}
+h1{font-size:clamp(2.4rem,5.4vw,4.4rem);line-height:1.05;letter-spacing:-.04em;margin-bottom:20px;text-wrap:balance}
+.acilis p{max-width:430px;font-size:1.08rem;margin-bottom:28px;color:#d3e8e6}
+.acilis svg{width:100%;display:block;overflow:visible}
+section{padding-block:76px}
+h2{font-size:clamp(1.7rem,3.4vw,2.5rem);letter-spacing:-.03em;line-height:1.15;margin-bottom:12px}
+.belirti{display:grid;grid-template-columns:1fr 1.1fr;gap:36px;margin-top:28px}
+.belirti ul{list-style:none;display:grid;gap:8px;align-content:start}
+.belirti button{width:100%;text-align:left;min-height:52px;padding:10px 20px;border-radius:99px;border:1px solid var(--cizgi);background:#fff}
+.belirti button[aria-pressed=true]{background:var(--koyu);color:#fff;border-color:var(--koyu)}
+.sonuc{background:#fff;border-radius:28px;padding:34px}
+.sonuc h3{font-size:1.35rem;margin-bottom:10px;line-height:1.3}
+.sonuc p{margin-bottom:12px}
+.aciliyet{display:inline-block;font-weight:700;background:var(--isik);padding:4px 14px;border-radius:99px}
+.hizmet{background:#fff}
+.hizmet table{width:100%;border-collapse:collapse;margin-top:20px}
+.hizmet th,.hizmet td{padding:16px 8px;border-bottom:1px solid var(--cizgi);text-align:left;font-weight:400}
+.hizmet th{font-weight:700}
+.hizmet td:last-child{text-align:right;white-space:nowrap}
+.yer{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.yer dl{display:grid;grid-template-columns:auto 1fr;gap:10px 24px}
+.yer dt{font-weight:700}
+footer{text-align:center;padding:26px;color:var(--soluk)}
+@media(max-width:780px){.acilis,.belirti,.yer{grid-template-columns:1fr}.acilis{padding-top:26px}.acilis div{padding-bottom:20px}section{padding-block:56px}.hizmet td:nth-child(2){display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="demo"><span>Örnek site. İşletme, fiyatlar ve telefon kurgudur.</span><a href="../index.html#portfolyo">Eymen Studio'ya dön</a></div>
+<header class="koyu"><div class="kap">
+  <div class="ust"><span class="logo">Rota Oto Servis</span><a class="ara" href="#yer">Servise ulaş</a></div>
+  <div class="acilis">
+    <div><h1>Arabanızdaki sesi biz de duyduk.</h1><p>Önce bakıyoruz, sonra fiyat söylüyoruz. Onayınız olmadan parça değişmiyor.</p><a class="ara" href="#belirti">Aracımda ne var?</a></div>
+    <svg viewBox="0 0 560 270" aria-hidden="true">
+      <path d="M-2000 236h4560v34H-2000z" fill="#08333a"/>
+      <path d="M40 210v-46q0-18 20-23l84-18 62-58q14-13 34-13h122q20 0 34 14l54 55 62 12q24 5 24 28v49z" fill="#c6f24e"/>
+      <path d="M176 122l46-43q8-7 20-7h48v50zM306 72h54q12 0 20 8l42 42H306z" fill="#0b4f54"/>
+      <path d="M298 130v74M330 146h26" stroke="#08333a" stroke-width="5" stroke-linecap="round"/>
+      <path d="M514 158h24v20h-24z" fill="#fff"/>
+      <g fill="#08333a"><circle cx="148" cy="212" r="44"/><circle cx="430" cy="212" r="44"/></g>
+      <g fill="#dff0ee"><circle cx="148" cy="212" r="22"/><circle cx="430" cy="212" r="22"/></g>
+    </svg>
+  </div>
+</div></header>
+<main>
+<section class="kap" id="belirti">
+  <h2>Aracınızda ne var?</h2><p>Belirtiyi seçin, muhtemel nedeni ve ne yapacağımızı görün.</p>
+  <div class="belirti">
+    <ul id="liste"></ul>
+    <div class="sonuc" aria-live="polite"><h3 id="b"></h3><p id="n"></p><p class="aciliyet" id="a"></p></div>
+  </div>
+</section>
+<section class="hizmet"><div class="kap">
+  <h2>Hizmetler</h2>
+  <table>
+    <tr><th scope="row">Periyodik bakım</th><td>Yağ, filtreler ve genel kontrol</td><td>2.400 TL'den</td></tr>
+    <tr><th scope="row">Fren bakımı</th><td>Balata, disk ve hidrolik kontrolü</td><td>1.800 TL'den</td></tr>
+    <tr><th scope="row">Akü ve elektrik</th><td>Ölçüm, değişim, arıza bulma</td><td>600 TL'den</td></tr>
+    <tr><th scope="row">Klima</th><td>Gaz dolumu ve kaçak testi</td><td>1.200 TL'den</td></tr>
+  </table>
+</div></section>
+<section class="kap yer" id="yer">
+  <div><h2>Yolda mı kaldınız?</h2><p>Gerçek bir sitede bu bölümde dokununca arayan telefon düğmesi ve harita olur.</p></div>
+  <dl><dt>Hafta içi</dt><dd>08.30 - 18.30</dd><dt>Cumartesi</dt><dd>09.00 - 15.00</dd><dt>Adres</dt><dd>Örnek Sanayi Sitesi, 4. Blok 12</dd><dt>Telefon</dt><dd>0000 000 00 00</dd></dl>
+</section>
+</main>
+<footer>Rota Oto Servis, Eymen Studio'nun hazırladığı bir örnek sitedir.</footer>
+<script>
+var B = [
+  ['Frene basınca ses geliyor', 'Çoğunlukla balatalar incelmiştir. Balata ve diskleri ölçer, sonucu size gösteririz.', 'Bekletmeyin'],
+  ['Araç zor çalışıyor', 'Akü zayıflamış ya da şarj sistemi yetersiz kalıyor olabilir. Önce aküyü ölçeriz.', 'Bu hafta bakalım'],
+  ['Direksiyon titriyor', 'Balans bozukluğu sık görülen nedendir. Lastikleri ve ön düzeni kontrol ederiz.', 'Bu hafta bakalım'],
+  ['Klima soğutmuyor', 'Gaz azalmış olabilir. Doldurmadan önce kaçak testi yaparız.', 'Uygun zamanınızda'],
+  ['Hararet göstergesi yükseliyor', 'Güvenli bir yerde durun, motoru kapatın ve soğumadan su kapağını açmayın.', 'Yola devam etmeyin']
+];
+var liste = document.getElementById('liste'), dugmeler = [];
+function sec(i) {
+  dugmeler.forEach(function (d, j) { d.setAttribute('aria-pressed', String(i === j)); });
+  ['b', 'n', 'a'].forEach(function (id, k) { document.getElementById(id).textContent = B[i][k]; });
+}
+B.forEach(function (x, i) {
+  var li = document.createElement('li'), d = document.createElement('button');
+  d.type = 'button'; d.textContent = x[0]; d.onclick = function () { sec(i); };
+  dugmeler.push(d); li.append(d); liste.append(li);
+});
+sec(0);
+</script>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Makas Berber (örnek site) — Eymen Studio</title>
+<meta name="description" content="Eymen Studio tarafından hazırlanmış örnek berber sitesi. Hizmet ve saat seçilen randevu isteği.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<style>
+:root{--mavi:#17386b;--kirmizi:#c8352e;--zemin:#e9eff5;--yazi:#132440;--soluk:#4a5d7c;--cizgi:#b9c7d8}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Arial Narrow","Segoe UI",Arial,sans-serif;background:var(--zemin);color:var(--yazi);line-height:1.55;font-size:1.08rem}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--kirmizi);outline-offset:3px}
+.demo{background:#000;color:#fff;font:14px "Segoe UI",sans-serif;padding:10px 5%;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.serit{height:14px;background:repeating-linear-gradient(115deg,var(--kirmizi) 0 26px,#fff 26px 52px,var(--mavi) 52px 78px,#fff 78px 104px)}
+.kap{max-width:1140px;margin:auto;padding-inline:24px}
+.ust{display:flex;justify-content:space-between;align-items:center;padding-block:22px;gap:20px;flex-wrap:wrap}
+.logo{font-weight:700;font-size:1.5rem}
+.ust a{font-weight:700}
+.acilis{display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:start;padding-block:40px 80px}
+h1{font-size:clamp(3rem,7.5vw,6rem);line-height:.95;letter-spacing:-.03em;margin-bottom:22px}
+.acilis>div>p{font-size:1.25rem;color:var(--soluk);max-width:420px}
+.acilis svg{width:min(100%,330px);margin-top:36px;display:block}
+.randevu{background:#fff;padding:30px;border-radius:4px;border-top:6px solid var(--mavi)}
+h2{font-size:1.9rem;line-height:1.15;margin-bottom:16px}
+fieldset{border:0;margin-bottom:22px}
+legend{font-weight:700;margin-bottom:8px}
+.hizmet label{display:flex;gap:12px;align-items:center;min-height:50px;border-bottom:1px solid var(--cizgi);cursor:pointer}
+.hizmet input{width:20px;height:20px;accent-color:var(--mavi)}
+.hizmet b{margin-left:auto}
+.saat{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.saat label{position:relative}
+.saat input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
+.saat span{display:grid;place-items:center;min-height:46px;border:1px solid var(--cizgi);border-radius:4px}
+.saat input:checked+span{background:var(--mavi);color:#fff;border-color:var(--mavi)}
+.saat input:focus-visible+span{outline:3px solid var(--kirmizi);outline-offset:2px}
+.saat input:disabled+span{color:#76859b;background:var(--zemin);text-decoration:line-through}
+.saat input:disabled{cursor:not-allowed}
+.gonder{width:100%;min-height:52px;background:var(--kirmizi);color:#fff;border:0;border-radius:4px;font-weight:700}
+.gonder:hover{background:#a92820}
+#durum{margin-top:14px;font-weight:700;min-height:1.6em}
+.bilgi{background:var(--mavi);color:#fff;padding-block:60px}
+.bilgi .kap{display:grid;grid-template-columns:1fr 1fr;gap:50px}
+.bilgi dl{display:grid;grid-template-columns:auto 1fr;gap:8px 28px}
+.bilgi dt{font-weight:700}
+footer{text-align:center;padding:26px;color:var(--soluk)}
+@media(max-width:820px){.acilis,.bilgi .kap{grid-template-columns:1fr;gap:36px}.acilis{padding-block:16px 60px}.acilis svg{display:none}.randevu{padding:24px 18px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="demo"><span>Örnek site. İşletme, fiyatlar ve saatler kurgudur.</span><a href="../index.html#portfolyo">Eymen Studio'ya dön</a></div>
+<div class="serit"></div>
+<header class="kap ust"><span class="logo">Makas Berber</span><a href="#bilgi">Adres ve saatler</a></header>
+<main>
+<div class="kap acilis">
+  <div>
+    <h1>Sıra beklemeden tıraş.</h1>
+    <p>Hizmeti seçin, boş saati ayırın, vaktinde koltuğa oturun.</p>
+    <svg viewBox="0 0 330 210" aria-hidden="true" fill="none" stroke-linecap="round">
+      <g stroke="#17386b" stroke-width="14"><circle cx="52" cy="52" r="34"/><circle cx="52" cy="158" r="34"/><path d="M82 72l216 100M82 138L298 38"/></g>
+      <circle cx="154" cy="105" r="9" fill="#c8352e"/>
+    </svg>
+  </div>
+  <form class="randevu" id="f">
+    <h2>Randevu iste</h2>
+    <fieldset class="hizmet"><legend>Hizmet</legend>
+      <label><input type="radio" name="h" value="250" data-ad="Saç kesimi" checked>Saç kesimi<b>250 TL</b></label>
+      <label><input type="radio" name="h" value="150" data-ad="Sakal tıraşı">Sakal tıraşı<b>150 TL</b></label>
+      <label><input type="radio" name="h" value="350" data-ad="Saç ve sakal">Saç ve sakal<b>350 TL</b></label>
+      <label><input type="radio" name="h" value="180" data-ad="Çocuk tıraşı">Çocuk tıraşı<b>180 TL</b></label>
+    </fieldset>
+    <fieldset><legend>Yarın için saat</legend><div class="saat" id="saat"></div></fieldset>
+    <button class="gonder">Randevu iste</button>
+    <p id="durum" role="status"></p>
+  </form>
+</div>
+<section class="bilgi" id="bilgi"><div class="kap">
+  <div><h2>Kapımız açık</h2><p>Randevusuz da gelebilirsiniz, koltuk boşsa hemen alırız.</p></div>
+  <dl><dt>Her gün</dt><dd>10.00 - 18.00</dd><dt>Adres</dt><dd>Örnek Mahallesi, Ayna Sokak 3</dd></dl>
+</div></section>
+</main>
+<footer>Makas Berber, Eymen Studio'nun hazırladığı bir örnek sitedir.</footer>
+<script>
+var dolu = ['11.00', '14.00', '17.00'], saat = document.getElementById('saat');
+['10.00', '11.00', '12.00', '13.00', '14.00', '15.00', '16.00', '17.00'].forEach(function (s) {
+  var l = document.createElement('label'), i = document.createElement('input'), y = document.createElement('span');
+  i.type = 'radio'; i.name = 's'; i.value = s; i.required = true; y.textContent = s;
+  if (dolu.indexOf(s) >= 0) { i.disabled = true; i.setAttribute('aria-label', s + ', dolu'); }
+  l.append(i, y); saat.append(l);
+});
+document.getElementById('f').onsubmit = function (e) {
+  e.preventDefault();
+  var h = this.querySelector('[name=h]:checked');
+  document.getElementById('durum').textContent = h.dataset.ad + ', yarın ' + this.s.value + ', ' + h.value + ' TL. Form çalışıyor; bu bir örnek olduğu için randevu gönderilmedi.';
+};
+</script>
+</body>
+</html>
