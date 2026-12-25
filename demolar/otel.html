@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Poyraz Konak (örnek site) — Eymen Studio</title>
+<meta name="description" content="Eymen Studio tarafından hazırlanmış örnek butik otel sitesi. Oda ve tarih seçince toplam fiyatı gösteren rezervasyon isteği.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<style>
+:root{--gece:#12304a;--deniz:#1d5470;--gun:#f08a4b;--zemin:#e6eff3;--yazi:#10283c;--soluk:#476073;--cizgi:#b4c9d4}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Segoe UI",system-ui,Arial,sans-serif;background:var(--zemin);color:var(--yazi);line-height:1.6;font-size:1.05rem}
+h1,h2,h3,.logo{font-family:"Palatino Linotype",Palatino,Georgia,serif;font-weight:700;line-height:1.12}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gun);outline-offset:3px}
+.demo{background:#000;color:#fff;font-size:14px;padding:10px 5%;display:flex;justify-content:space-between;gap:6px 16px;flex-wrap:wrap}
+.kap{max-width:1140px;margin:auto;padding-inline:24px}
+.sahne{position:relative;background:var(--gece);color:#fff;overflow:hidden}
+.sahne svg{position:absolute;inset:0;width:100%;height:100%}
+.sahne .kap{position:relative;min-height:620px;display:flex;flex-direction:column}
+.ust{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:22px}
+.logo{font-size:1.5rem}
+.ust a{font-weight:600;text-underline-offset:5px}
+.sahne h1{font-size:clamp(2.7rem,6.6vw,5rem);max-width:640px;margin-top:44px;text-wrap:balance}
+.sahne p{font-size:1.2rem;max-width:430px;margin-top:16px}
+.ayir{position:relative;margin-top:-104px;background:#fff;border-radius:14px;padding:28px;display:grid;grid-template-columns:1.3fr 1fr 1fr .8fr;gap:16px;box-shadow:0 20px 50px rgba(16,40,60,.18)}
+.ayir label{display:grid;gap:6px;font-weight:600;font-size:.95rem;min-width:0}
+.ayir input,.ayir select{width:100%;min-width:0;min-height:50px;padding:8px 12px;border:1px solid var(--cizgi);border-radius:8px;background:#fff;font-weight:400}
+.hesap{grid-column:1/-1;display:flex;align-items:center;gap:12px 28px;flex-wrap:wrap;border-top:1px solid var(--cizgi);padding-top:20px}
+.hesap strong{font-size:2rem;line-height:1.1;font-variant-numeric:tabular-nums}
+.hesap span{color:var(--soluk);flex:1 1 260px}
+.gonder{min-height:52px;padding:0 28px;border:0;border-radius:8px;background:var(--gece);color:#fff;font-weight:700}
+.gonder:hover{background:var(--deniz)}
+#durum{grid-column:1/-1;font-weight:600}
+#durum:empty{display:none}
+.odalar{padding-block:84px}
+h2{font-size:clamp(2rem,4vw,2.9rem);margin-bottom:34px}
+.liste{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.oda{background:#fff;border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.oda svg{display:block;width:100%}
+.oda div{padding:22px 24px 26px;display:flex;flex-direction:column;gap:8px;flex:1}
+.oda h3{font-size:1.45rem}
+.oda p{color:var(--soluk);flex:1}
+.oda button{align-self:flex-start;min-height:44px;margin-top:8px;padding:0 18px;border:1px solid var(--gece);border-radius:8px;background:none;font-weight:600}
+.oda button:hover,.oda button[aria-pressed=true]{background:var(--gece);color:#fff}
+.bilgi{background:var(--deniz);color:#fff;padding-block:64px}
+.bilgi .kap{display:grid;grid-template-columns:1fr 1.2fr;gap:50px}
+.bilgi h2{margin-bottom:12px}
+.bilgi dl{display:grid;grid-template-columns:auto 1fr;gap:10px 28px}
+.bilgi dt{font-weight:700}
+footer{text-align:center;padding:26px;color:var(--soluk)}
+@media(max-width:860px){.ayir{grid-template-columns:1fr 1fr;padding:22px 18px}.liste,.bilgi .kap{grid-template-columns:1fr}.sahne .kap{min-height:560px}.sahne h1{margin-top:20px}.gonder{width:100%}.odalar{padding-block:60px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="demo"><span>Örnek site. İşletme, odalar ve fiyatlar kurgudur.</span><a href="../index.html#portfolyo">Eymen Studio'ya dön</a></div>
+<header class="sahne">
+  <svg viewBox="0 0 1200 640" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#12304a"/><stop offset=".55" stop-color="#2f6079"/><stop offset=".8" stop-color="#e39263"/></linearGradient></defs>
+    <path fill="url(#g)" d="M0 0h1200v640H0z"/><circle cx="700" cy="440" r="46" fill="#ffd9a0"/>
+    <path fill="#28516a" d="M0 450l150-70 170 50 190-90 180 100 220-50 290 80v80H0z"/>
+    <path fill="#1d5470" d="M0 468h1200v172H0z"/><path stroke="#ffd9a0" stroke-width="4" stroke-linecap="round" opacity=".7" d="M640 486h120M664 504h76M622 524h150M680 544h44"/>
+    <path fill="#0c2438" d="M760 640V520l80-30h360v150z"/>
+    <path fill="#c9b79c" d="M850 330h270v180H850z"/><path fill="#a5563a" d="M830 334l40-52h230l40 52z"/><path fill="#b7a488" d="M790 410h60v100h-60z"/><path fill="#a5563a" d="M778 412l20-28h52v28z"/>
+    <g fill="#ffd98a"><path d="M878 360h34v48h-34zM940 360h34v48h-34zM1002 360h34v48h-34zM1064 360h34v48h-34zM878 436h34v44h-34zM1064 436h34v44h-34zM806 432h26v40h-26z"/><path d="M950 510v-54a34 34 0 0 1 68 0v54z"/></g>
+    <g fill="#0c2438"><path d="M1160 510c-14-60-10-150 6-210 16 60 20 150 6 210zM742 520c-8-34-6-80 4-112 10 32 12 78 4 112z"/></g>
+  </svg>
+  <div class="kap">
+    <div class="ust"><span class="logo">Poyraz Konak</span><a href="#odalar">Odalar</a></div>
+    <h1>Sabah denize uyanın.</h1>
+    <p>Koyun kıyısında, dokuz odalı taş konak.</p>
+  </div>
+</header>
+<main>
+<div class="kap">
+  <form class="ayir" id="f">
+    <label>Oda<select id="oda"><option value="2400">Bahçe odası</option><option value="3200">Deniz odası</option><option value="4600">Aile süiti</option></select></label>
+    <label>Giriş<input type="date" id="giris" required></label>
+    <label>Çıkış<input type="date" id="cikis" required></label>
+    <label>Kişi<select id="kisi"></select></label>
+    <div class="hesap" aria-live="polite"><strong id="toplam"></strong><span id="dokum"></span><button class="gonder">Müsaitlik sor</button></div>
+    <p id="durum" role="status"></p>
+  </form>
+</div>
+<section class="kap odalar" id="odalar">
+  <h2>Üç oda, üç ayrı sabah</h2>
+  <div class="liste">
+    <article class="oda"><svg viewBox="0 0 360 190" aria-hidden="true"><path fill="#cfe0d2" d="M0 0h360v190H0z"/><path fill="#fff" d="M120 24h120v110H120z"/><path fill="#7fa883" d="M128 32h48v94h-48zM184 32h48v94h-48z"/><path fill="#4f7d58" d="M128 100q24-30 48 0v26h-48zM184 92q24-26 48 0v34h-48z"/><path fill="#a5563a" d="M40 134h280v56H40z"/><path fill="#fff" d="M40 128h280v26H40z"/></svg><div><h3>Bahçe odası</h3><p>2 kişilik. Zeytin ağaçlarına açılan kapı, serin taş zemin.</p><b>Geceliği 2.400 TL</b><button type="button" data-oda="0">Bu odayı seç</button></div></article>
+    <article class="oda"><svg viewBox="0 0 360 190" aria-hidden="true"><path fill="#d5e6ee" d="M0 0h360v190H0z"/><path fill="#fff" d="M70 20h220v116H70z"/><path fill="#f3b183" d="M78 28h204v60H78z"/><path fill="#1d5470" d="M78 82h204v46H78z"/><circle cx="180" cy="80" r="16" fill="#ffd9a0"/><path fill="#1d5470" d="M78 82h204v20H78z"/><path fill="#12304a" d="M40 140h280v50H40z"/><path fill="#fff" d="M40 132h280v24H40z"/></svg><div><h3>Deniz odası</h3><p>2 kişilik. Yataktan koyu gören geniş pencere ve küçük balkon.</p><b>Geceliği 3.200 TL</b><button type="button" data-oda="1">Bu odayı seç</button></div></article>
+    <article class="oda"><svg viewBox="0 0 360 190" aria-hidden="true"><path fill="#ecdccb" d="M0 0h360v190H0z"/><path fill="#fff" d="M40 24h90v84H40zM230 24h90v84h-90z"/><path fill="#2f6079" d="M48 32h74v68H48zM238 32h74v68h-74z"/><path fill="#f08a4b" d="M20 136h190v54H20zM236 146h104v44H236z"/><path fill="#fff" d="M20 128h190v24H20zM236 138h104v18H236z"/></svg><div><h3>Aile süiti</h3><p>4 kişilik. Kapıyla ayrılan iki oda, çocuklar için iki tek yatak.</p><b>Geceliği 4.600 TL</b><button type="button" data-oda="2">Bu odayı seç</button></div></article>
+  </div>
+</section>
+<section class="bilgi"><div class="kap">
+  <div><h2>Kahvaltı bizden</h2><p>Her sabah 08.30'da, iskelede. Oda fiyatına dahildir.</p></div>
+  <dl><dt>Giriş</dt><dd>14.00'ten sonra</dd><dt>Çıkış</dt><dd>11.00'e kadar</dd><dt>Hafta sonu</dt><dd>Cuma ve cumartesi geceleri %20 farklıdır</dd><dt>Adres</dt><dd>Örnek Köyü, İskele Yolu 9</dd></dl>
+</div></section>
+</main>
+<footer>Poyraz Konak, Eymen Studio'nun hazırladığı bir örnek sitedir.</footer>
+<script>
+(function () {
+  var $ = function (i) { return document.getElementById(i); }, GUN = 864e5;
+  // Tarihler UTC olarak hesaplanır; yaz saati geçişi gece sayısını bozmaz.
+  var yaz = function (ms) { return new Date(ms).toISOString().slice(0, 10); };
+  var oku = function (el) { return el.value ? Date.parse(el.value + 'T00:00:00Z') : NaN; };
+  var tl = function (n) { return n.toLocaleString('tr-TR') + ' TL'; };
+  var s = new Date(), bugun = Date.UTC(s.getFullYear(), s.getMonth(), s.getDate());
+  $('giris').min = yaz(bugun); $('giris').value = yaz(bugun + 7 * GUN); $('cikis').value = yaz(bugun + 10 * GUN);
+
+  function hesapla() {
+    var g = oku($('giris')), c = oku($('cikis')), oda = $('oda'), fiyat = Number(oda.value), aile = oda.selectedIndex === 2;
+    if (!isNaN(g)) {
+      $('cikis').min = yaz(g + GUN);
+      if (isNaN(c) || c <= g) { c = g + GUN; $('cikis').value = yaz(c); }
+    }
+    var enCok = aile ? 4 : 2, kisi = Number($('kisi').value) || 2;
+    if ($('kisi').length !== enCok) {
+      $('kisi').textContent = '';
+      for (var i = 1; i <= enCok; i++) $('kisi').add(new Option(i, i));
+      $('kisi').value = Math.min(kisi, enCok);
+    }
+    document.querySelectorAll('[data-oda]').forEach(function (b, i) { b.setAttribute('aria-pressed', String(i === oda.selectedIndex)); });
+    $('durum').textContent = '';
+    if (isNaN(g)) { $('toplam').textContent = ''; $('dokum').textContent = 'Fiyat için giriş tarihini seçin.'; return; }
+    var hafta = 0, sonu = 0;
+    for (var d = g; d < c; d += GUN) { var n = new Date(d).getUTCDay(); if (n === 5 || n === 6) sonu++; else hafta++; }
+    $('toplam').textContent = tl(hafta * fiyat + sonu * fiyat * 1.2);
+    $('dokum').textContent = (hafta + sonu) + ' gece, kahvaltı dahil' + (sonu ? ' (' + sonu + ' hafta sonu gecesi)' : '');
+  }
+  ['oda', 'giris', 'cikis', 'kisi'].forEach(function (i) { $(i).addEventListener('change', hesapla); });
+  document.querySelectorAll('[data-oda]').forEach(function (b) {
+    b.addEventListener('click', function () { $('oda').selectedIndex = Number(b.dataset.oda); hesapla(); $('f').scrollIntoView({ block: 'center' }); $('giris').focus({ preventScroll: true }); });
+  });
+  $('f').addEventListener('submit', function (e) {
+    e.preventDefault();
+    $('durum').textContent = $('oda').selectedOptions[0].text + ', ' + $('kisi').value + ' kişi, ' + $('toplam').textContent + '. Form çalışıyor; bu bir örnek olduğu için istek gönderilmedi.';
+  });
+  hesapla();
+})();
+</script>
+</body>
+</html>
