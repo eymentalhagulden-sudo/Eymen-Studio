@@ -52,6 +52,7 @@
       <li><a href="#surec">Süreç</a></li>
       <li><a href="#portfolyo">Portfolyo</a></li>
       <li><a href="#paketler">Paketler</a></li>
+      <li><a href="#kontrol">Site Kontrolü</a></li>
       <li><a href="#rehber">Rehber</a></li>
       <li><a href="#sss">SSS</a></li>
       <li><a href="#iletisim">İletişim</a></li>
@@ -119,7 +120,7 @@
     <div class="stats reveal">
       <div><strong>3-5 gün</strong><span>Standart teslim (iş günü)</span></div>
       <div><strong>1.500 TL</strong><span>Başlangıç fiyatı</span></div>
-      <div><strong>3</strong><span>Gezilebilir örnek site</span></div>
+      <div><strong>6</strong><span>Gezilebilir örnek site</span></div>
       <div><strong>0 TL</strong><span>Gizli ücret</span></div>
     </div>
   </div>
@@ -133,6 +134,7 @@
     <div class="filters" role="group" aria-label="Sektöre göre filtrele">
       <button class="chip" type="button" data-filter="hepsi" aria-pressed="true">Hepsi</button>
       <button class="chip" type="button" data-filter="restoran" aria-pressed="false">Restoran</button>
+      <button class="chip" type="button" data-filter="hizmet" aria-pressed="false">Hizmet</button>
       <button class="chip" type="button" data-filter="kurumsal" aria-pressed="false">Kurumsal</button>
       <button class="chip" type="button" data-filter="kisisel" aria-pressed="false">Kişisel</button>
     </div>
@@ -140,6 +142,18 @@
       <a class="work reveal" data-cat="restoran" href="demolar/kafe.html">
         <div class="shot"><img src="img/demo-kafe.webp" width="1280" height="800" loading="lazy" alt="Kafe sitesinin ekran görüntüsü"></div>
         <div class="work-info"><small>Restoran</small><h3>Örnek Kafe Sitesi</h3><p>Filtrelenebilir menü ve rezervasyon formu içeren tek sayfa site.</p><span class="go">Siteyi gez</span></div>
+      </a>
+      <a class="work reveal" data-cat="restoran" href="demolar/ocakbasi.html">
+        <div class="shot"><img src="img/demo-ocakbasi.webp" width="1280" height="800" loading="lazy" alt="Ocakbaşı sitesinin ekran görüntüsü"></div>
+        <div class="work-info"><small>Restoran</small><h3>Örnek Ocakbaşı Sitesi</h3><p>Masadaki kodla açılan menü; seçtikçe hesabı toplar.</p><span class="go">Siteyi gez</span></div>
+      </a>
+      <a class="work reveal" data-cat="hizmet" href="demolar/berber.html">
+        <div class="shot"><img src="img/demo-berber.webp" width="1280" height="800" loading="lazy" alt="Berber sitesinin ekran görüntüsü"></div>
+        <div class="work-info"><small>Hizmet</small><h3>Örnek Berber Sitesi</h3><p>Hizmet ve boş saat seçilen randevu isteği.</p><span class="go">Siteyi gez</span></div>
+      </a>
+      <a class="work reveal" data-cat="hizmet" href="demolar/oto-servis.html">
+        <div class="shot"><img src="img/demo-oto-servis.webp" width="1280" height="800" loading="lazy" alt="Oto servis sitesinin ekran görüntüsü"></div>
+        <div class="work-info"><small>Hizmet</small><h3>Örnek Oto Servis Sitesi</h3><p>Belirtiyi seçince muhtemel nedeni gösteren servis sitesi.</p><span class="go">Siteyi gez</span></div>
       </a>
       <a class="work reveal" data-cat="kurumsal" href="demolar/danismanlik.html">
         <div class="shot"><img src="img/demo-danismanlik.webp" width="1280" height="800" loading="lazy" alt="Danışmanlık sitesinin ekran görüntüsü"></div>
@@ -233,24 +247,64 @@
   </div>
 </section>
 
+<section id="kontrol" class="tight">
+  <div class="wrap">
+    <p class="label reveal">06 — Site Kontrolü</p>
+    <h2 class="reveal">Mevcut siteniz ne durumda?</h2>
+    <p class="lead reveal">Sitenizi telefonunuzda açın ve 8 soruyu cevaplayın. Cevaplarınız hiçbir yere gönderilmez.</p>
+    <form class="check" id="kontrolForm">
+      <fieldset><legend>Siteniz "Güvenli değil" uyarısı vermeden açılıyor mu?</legend><label><input type="radio" name="k0" value="0"><span>Evet</span></label><label><input type="radio" name="k0" value="1"><span>Hayır</span></label><label><input type="radio" name="k0" value="2"><span>Bilmiyorum</span></label></fieldset>
+      <fieldset><legend>Telefonda yazılar büyütmeden okunuyor mu?</legend><label><input type="radio" name="k1" value="0"><span>Evet</span></label><label><input type="radio" name="k1" value="1"><span>Hayır</span></label><label><input type="radio" name="k1" value="2"><span>Bilmiyorum</span></label></fieldset>
+      <fieldset><legend>Mobil internetle birkaç saniyede açılıyor mu?</legend><label><input type="radio" name="k2" value="0"><span>Evet</span></label><label><input type="radio" name="k2" value="1"><span>Hayır</span></label><label><input type="radio" name="k2" value="2"><span>Bilmiyorum</span></label></fieldset>
+      <fieldset><legend>Telefon numaranıza dokununca arama başlıyor mu?</legend><label><input type="radio" name="k3" value="0"><span>Evet</span></label><label><input type="radio" name="k3" value="1"><span>Hayır</span></label><label><input type="radio" name="k3" value="2"><span>Bilmiyorum</span></label></fieldset>
+      <fieldset><legend>Adres, çalışma saatleri ve fiyatlar güncel mi?</legend><label><input type="radio" name="k4" value="0"><span>Evet</span></label><label><input type="radio" name="k4" value="1"><span>Hayır</span></label><label><input type="radio" name="k4" value="2"><span>Bilmiyorum</span></label></fieldset>
+      <fieldset><legend>İşletme adınızı Google'da aratınca siteniz çıkıyor mu?</legend><label><input type="radio" name="k5" value="0"><span>Evet</span></label><label><input type="radio" name="k5" value="1"><span>Hayır</span></label><label><input type="radio" name="k5" value="2"><span>Bilmiyorum</span></label></fieldset>
+      <fieldset><legend>Adresi WhatsApp'ta paylaşınca resim ve başlık görünüyor mu?</legend><label><input type="radio" name="k6" value="0"><span>Evet</span></label><label><input type="radio" name="k6" value="1"><span>Hayır</span></label><label><input type="radio" name="k6" value="2"><span>Bilmiyorum</span></label></fieldset>
+      <fieldset><legend>Alan adı hesabınıza kendiniz girebiliyor musunuz?</legend><label><input type="radio" name="k7" value="0"><span>Evet</span></label><label><input type="radio" name="k7" value="1"><span>Hayır</span></label><label><input type="radio" name="k7" value="2"><span>Bilmiyorum</span></label></fieldset>
+      <div class="check-out" id="kontrolSonuc" data-noi18n>
+        <div aria-live="polite"><strong id="kPuan"></strong><p id="kYorum"></p></div>
+        <ul id="kListe"></ul>
+        <a class="btn solid" href="#iletisim" id="kTeklif" hidden></a>
+      </div>
+    </form>
+  </div>
+</section>
+
 <section id="rehber" class="tight">
   <div class="wrap">
-    <p class="label reveal">06 — Rehber</p>
+    <p class="label reveal">07 — Rehber</p>
     <h2 class="reveal">Karar vermeden önce okuyun</h2>
     <p class="lead reveal">Site yaptırmak isteyenler için teknik terimlere boğmayan kısa yazılar.</p>
     <div class="posts reveal">
       <a class="post" href="rehber/hazirlik-listesi.html"><small>İşaretlenebilir liste</small><h3>Web sitesi yaptırmadan önce hazırlamanız gereken 8 şey</h3><p>İçeriğiniz hazır olduğunda proje daha az düzeltmeyle ilerler.</p><span class="go">Yazıyı oku</span></a>
       <a class="post" href="rehber/seo-temelleri.html"><small>SEO</small><h3>Küçük işletmeler için SEO: nereden başlamalı?</h3><p>Google'da bulunmak için önce yapılması gereken temel işler.</p><span class="go">Yazıyı oku</span></a>
+      <a class="post" href="rehber/google-isletme-profili.html"><small>Google</small><h3>Google İşletme Profili nasıl açılır?</h3><p>Haritada görünmek için ücretsiz profil, doğrulama ve yorumlar.</p><span class="go">Yazıyı oku</span></a>
+      <a class="post" href="rehber/site-fiyati.html"><small>Fiyat</small><h3>Web sitesi fiyatı neye göre değişir?</h3><p>Teklifleri karşılaştırırken sorulacak sorular ve sonradan çıkan masraflar.</p><span class="go">Yazıyı oku</span></a>
+      <a class="post" href="rehber/guvenli-degil-uyarisi.html"><small>Güvenlik</small><h3>Sitem neden "Güvenli değil" diyor?</h3><p>Müşteriyi kaçıran uyarının nedeni ve çözüm sırası.</p><span class="go">Yazıyı oku</span></a>
       <a class="post" href="rehber/alan-adi-hosting.html"><small>Temel bilgiler</small><h3>Alan adı ve hosting nedir, nasıl seçilir?</h3><p>İkisinin farkı ve satın alırken gözden kaçan ayrıntılar.</p><span class="go">Yazıyı oku</span></a>
     </div>
   </div>
 </section>
 
+<section id="ilkeler" class="tight">
+  <div class="wrap">
+    <p class="label reveal">08 — Çalışma İlkeleri</p>
+    <h2 class="reveal">Baştan bilmeniz gerekenler</h2>
+    <dl class="rules reveal">
+      <div><dt>Fiyat baştan belli</dt><dd>Kapsamı yazılı netleştiririz. Teklifteki fiyat sabittir.</dd></div>
+      <div><dt>Önce taslağı görürsünüz</dt><dd>Onay vermediğiniz tasarım yayına çıkmaz.</dd></div>
+      <div><dt>Hesaplar sizin</dt><dd>Alan adı ve hosting sizin adınıza açılır, adresiniz sizde kalır.</dd></div>
+      <div><dt>Boş söz yok</dt><dd>Google'da birincilik garantisi vermem, çünkü kimse veremez.</dd></div>
+    </dl>
+  </div>
+</section>
+
 <section id="sss" class="tight">
   <div class="faq">
-    <p class="label reveal">07 — SSS</p>
+    <p class="label reveal">09 — SSS</p>
     <h2 class="reveal">Sıkça sorulanlar</h2>
-    <p class="lead reveal">Aradığınızı bulamazsanız bana yazabilirsiniz.</p>
+    <p class="lead reveal">Aradığınızı bulamazsanız asistana sorabilir ya da bana yazabilirsiniz.</p>
+    <p class="ask"><button class="btn" type="button" data-asistan>Asistana Sor</button></p>
     <input class="faq-search" id="faqSearch" type="search" placeholder="Soru ara..." aria-label="Soru ara">
     <p class="faq-empty" id="faqEmpty" role="status" hidden>Aramanıza uygun soru bulunamadı.</p>
     <div>
@@ -271,6 +325,22 @@
         <p>Projeye başlarken ön ödeme, teslimde kalan tutar alınır.</p>
       </details>
       <details>
+        <summary>Eski sitemi yeniler misiniz?</summary>
+        <p>Evet. Önce eksiklerine bakarız, sonra işe yarayan içerikleri yeni siteye taşırız. Mevcut alan adınızı kullanmaya devam edebilirsiniz.</p>
+      </details>
+      <details>
+        <summary>Google'da ilk sırada çıkar mıyım?</summary>
+        <p>Bunun garantisini kimse veremez. Siteyi Google'ın kolay okuyacağı şekilde hazırlarım; sıralama rakiplere, içeriğe ve zamana da bağlıdır.</p>
+      </details>
+      <details>
+        <summary>Başka bir şehirdeyim, çalışabilir miyiz?</summary>
+        <p>Evet. Görüşme, taslak ve teslim internet üzerinden yapılabilir.</p>
+      </details>
+      <details>
+        <summary>İnternetten satış yapabilir miyim?</summary>
+        <p>Hazır paketlerde kartla ödeme alan bir mağaza yok. Ne satacağınızı yazın, yapılıp yapılamayacağını ve fiyatını ayrıca söyleyeyim.</p>
+      </details>
+      <details>
         <summary>Görüşmeden önce ne hazırlamalıyım?</summary>
         <p>İşinizi anlatan birkaç cümle, varsa logonuz ve beğendiğiniz iki üç site yeterli. Rehber bölümündeki hazırlık listesi ayrıntıları gösterir.</p>
       </details>
@@ -281,7 +351,7 @@
 <section class="contact" id="iletisim">
   <div class="wrap contact-grid">
     <div class="side">
-      <p class="label">08 — İletişim</p>
+      <p class="label">10 — İletişim</p>
       <h2>Projenizi birlikte konuşalım.</h2>
       <p>Formu doldurun, mesajınız e-posta uygulamanızda hazır açılsın. İsterseniz doğrudan e-posta da yazabilirsiniz.</p>
       <a class="mail" href="mailto:eymentalhagulden@gmail.com?subject=Web%20Sitesi%20Teklifi" data-noi18n>eymentalhagulden@gmail.com</a><br>
@@ -316,7 +386,7 @@
 
 <footer>
   <span data-noi18n>© <span id="year">2026</span> Eymen Studio</span>
-  <nav aria-label="Alt menü"><a href="#hesaplayici">Fiyat Hesaplayıcı</a><a href="#rehber">Rehber</a><a href="gizlilik.html">Gizlilik</a></nav>
+  <nav aria-label="Alt menü"><a href="#hesaplayici">Fiyat Hesaplayıcı</a><a href="#kontrol">Site Kontrolü</a><a href="#rehber">Rehber</a><a href="gizlilik.html">Gizlilik</a></nav>
   <span>Tüm hakları saklıdır</span>
 </footer>
 <a class="top" id="top" href="#ust" aria-label="Başa dön"><span data-noi18n>↑</span></a>
@@ -324,5 +394,6 @@
 <script src="js/ceviri.js"></script>
 <script src="js/ortak.js"></script>
 <script src="js/anasayfa.js"></script>
+<script src="js/asistan.js"></script>
 </body>
 </html>
