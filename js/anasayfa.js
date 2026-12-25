@@ -36,12 +36,35 @@
     ekler.forEach(function (c) { c.parentNode.querySelector('b').textContent = '+' + para(Number(c.dataset.price)); });
     ['ad', 'ulasim', 'mesaj'].forEach(function (id) { hata(id, ''); });
     $('status').textContent = '';
+    fiyatYaz();
     hesapla();
     kontrolYaz();
   }
 
+  /* ---- Paket fiyatları (indirim süresince eski ve yeni fiyat birlikte) ---- */
+  var PAKETLER = { baslangic: ['Başlangıç', 1500], gelismis: ['Gelişmiş', 4500], premium: ['Premium', 10000] };
+  function fiyatYaz() {
+    $$('[data-fiyat]').forEach(function (el) {
+      var n = Number(el.dataset.fiyat);
+      el.textContent = '';
+      if (ES.indirimVar) {
+        var eski = document.createElement('del'), oku = document.createElement('span');
+        oku.className = 'sr'; oku.textContent = t('Eski fiyat') + ': ';
+        eski.append(oku, para(n)); el.append(eski, ' ');
+      }
+      el.append(para(ES.paketFiyat(n)));
+    });
+    $$('[data-baslangic]').forEach(function (el) { el.textContent = para(ES.paketFiyat(1500)); });
+    Object.keys(PAKETLER).forEach(function (k) {
+      $('paket').querySelector('[value=' + k + ']').textContent = t(PAKETLER[k][0]) + ' (' + para(ES.paketFiyat(PAKETLER[k][1])) + ')';
+    });
+    $('calcNot').hidden = !ES.indirimVar;
+    $('calcNot').textContent = t('Yılbaşı indirimi hazır paketlerde geçerlidir: {a}, {b} ve {c}.')
+      .replace('{a}', para(ES.paketFiyat(1500))).replace('{b}', para(ES.paketFiyat(4500))).replace('{c}', para(ES.paketFiyat(10000)));
+  }
+
   /* ---- Hesaplayıcı ---- */
-  var ucretler = { baslangic: 1500, gelismis: 4500 };
+  var ucretler = { baslangic: 1500, gelismis: ES.paketFiyat(4500) };
   var ekler = $$('.addon');
   function secim() {
     var sayfa = Number($('pages').value);
@@ -180,6 +203,9 @@
     });
   });
 
+  /* ---- Önce / sonra karşılaştırması ---- */
+  $('farkAyar').addEventListener('input', function () { $('farkKutu').style.setProperty('--k', this.value + '%'); });
+
   /* ---- SSS araması ---- */
   var sorular = $$('#sss details');
   $('faqSearch').addEventListener('input', function () {
@@ -237,7 +263,7 @@
   }
 
   $('lang').addEventListener('click', function () { dilAyarla(!en); ES.yaz('es-dil', en ? 'en' : 'tr'); });
-  if (ES.oku('es-dil') === 'en') dilAyarla(true); else { hesapla(); kontrolYaz(); }
+  if (ES.oku('es-dil') === 'en') dilAyarla(true); else { fiyatYaz(); hesapla(); kontrolYaz(); }
   // Rehber sayfasındaki asistandan gelindiyse formu doldur.
   try {
     var gelen = JSON.parse(sessionStorage.getItem('es-form'));

@@ -38,6 +38,12 @@ window.CEVIRI = {
   'Kafe sitesinin ekran görüntüsü': 'Screenshot of the café site', 'Danışmanlık sitesinin ekran görüntüsü': 'Screenshot of the consulting site', 'Kişisel portfolyo sitesinin ekran görüntüsü': 'Screenshot of the personal portfolio site',
   'Bu siteler tanıtım amaçlı örneklerdir; içlerindeki işletmeler ve kişiler kurgudur.': 'These sites are demonstration samples (in Turkish); the businesses and people in them are fictional.',
 
+  'Konaklama': 'Hotels', 'Yeni örnek': 'New sample', 'Örnek Butik Otel Sitesi': 'Sample Boutique Hotel Site', 'Butik otel sitesinin ekran görüntüsü': 'Screenshot of the boutique hotel site',
+  'Misafir oda ve tarih seçer, toplam fiyatı anında görür, müsaitlik sorar.': 'Guests pick a room and dates, see the total right away and ask for availability.',
+  'Aynı kafe, iki site': 'Same café, two websites', 'Çizgiyi sürükleyin, farkı görün.': 'Drag the line to see the difference.', 'Önce': 'Before', 'Sonra': 'After',
+  'Eski ve yeni site arasında kaydır': 'Slide between the old and new site', 'Örnek görüntüdür, kafe kurgudur.': 'Illustration only; the café is fictional (site text in Turkish).',
+  'Eski fiyat': 'Old price', 'Yılbaşı indirimi hazır paketlerde geçerlidir: {a}, {b} ve {c}.': 'The New Year offer applies to the ready packages: {a}, {b} and {c}.',
+
   // Paketler
   '04 — Fiyatlandırma': '04 — Pricing', 'Gizli ücret yok. İhtiyacınıza göre üç seçenek.': 'No hidden fees. Three options to suit your needs.',
   'Başlangıç': 'Starter', 'Küçük işletmeler ve tanıtım siteleri için.': 'For small businesses and landing pages.', '1.500 TL': '1,500 TL', '4.500 TL': '4,500 TL', '10.000 TL': '10,000 TL',

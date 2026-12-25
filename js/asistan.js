@@ -29,12 +29,16 @@
       l: [[['SEO rehberi', 'SEO guide (Turkish)'], 'rehber/seo-temelleri.html'], [['Google İşletme Profili', 'Google Business Profile (Turkish)'], 'rehber/google-isletme-profili.html']], d: ['kontrol', 'fiyat'] },
     ornek: { k: ['ornek', 'demo', 'portfolyo', 'referans', 'yaptigin', 'calismalar', 'example', 'sample', 'portfolio', 'reference'],
       s: ['Örnek site göster', 'Show me samples'],
-      c: ['Altı örnek siteyi gerçekten gezebilirsiniz: kafe, ocakbaşı, berber, oto servis, danışmanlık ve kişisel portfolyo. İçlerindeki işletmeler kurgudur.', 'You can really browse six sample sites: café, grill restaurant, barber, car service, consulting and personal portfolio. The businesses in them are fictional.'],
+      c: ['Yedi örnek siteyi gerçekten gezebilirsiniz: butik otel, kafe, ocakbaşı, berber, oto servis, danışmanlık ve kişisel portfolyo. İçlerindeki işletmeler kurgudur.', 'You can really browse seven sample sites: boutique hotel, café, grill restaurant, barber, car service, consulting and personal portfolio. The businesses in them are fictional.'],
       l: [[['Örnekleri gez', 'Browse samples'], '#portfolyo']], d: ['paketsec', 'fiyat'] },
     restoran: { k: ['kafe', 'cafe', 'restoran', 'lokanta', 'kebap', 'pastane', 'firin', 'menu', 'qr', 'restaurant', 'bakery', 'coffee'],
       s: ['Kafem / restoranım var', 'I run a café / restaurant'],
       c: ['Kafe ve restoranlar için menü, konum, çalışma saatleri ve rezervasyon isteği formu olan bir site iyi olur. Menü sayfasının adresinden masalara QR kod da yapılabilir. İki örneğe bakın:', 'For cafés and restaurants, a site with menu, location, hours and a reservation request form works well. The menu page address can also become a QR code for tables. Two samples:'],
       l: [[['Ocakbaşı örneği', 'Grill restaurant sample'], 'demolar/ocakbasi.html'], [['Kafe örneği', 'Café sample'], 'demolar/kafe.html']], d: ['paketsec', 'fiyat'] },
+    otel: { k: ['otel', 'hotel', 'pansiyon', 'konaklama', 'bungalov', 'apart', 'rezervasyon', 'guest house', 'hostel', 'booking'],
+      s: ['Otelim / pansiyonum var', 'I run a hotel'],
+      c: ['Oteller için odalar, fiyatlar ve tarih seçilen bir müsaitlik formu olan site iyi olur. Misafir size doğrudan yazar. Boş odaları kendiliğinden takip eden sistem ise veritabanı ister, o Premium pakete girer.', 'For hotels, a site with rooms, prices and an availability form with dates works well, so guests write to you directly. A system that tracks free rooms needs a database, which is in the Premium package.'],
+      l: [[['Butik otel örneği', 'Boutique hotel sample'], 'demolar/otel.html']], d: ['paketsec', 'fiyat'] },
     randevu: { k: ['berber', 'kuafor', 'guzellik', 'randevu', 'klinik', 'salon', 'barber', 'hair', 'beauty', 'appointment', 'clinic'],
       s: ['Randevuyla çalışıyorum', 'I work by appointment'],
       c: ['Randevuyla çalışanlar için hizmet, fiyat ve saat seçilen bir istek formu hazırlanabilir. Dolu saatleri kendiliğinden takip eden gerçek bir randevu sistemi ise veritabanı ister, o Premium pakete girer.', 'If you work by appointment, a request form with service, price and time can be built. A real booking system that tracks taken slots needs a database, which is in the Premium package.'],
@@ -84,6 +88,12 @@
       s: ['Bana paket öner', 'Suggest a package'] }
   };
 
+  /* Süreli indirim (js/indirim.js): asistan da sitedeki fiyatı söylesin */
+  if (window.ES && ES.indirimVar) {
+    BILGI.fiyat.c[0] = BILGI.fiyat.c[0].replace('1.500 TL', '1.200 TL').replace('4.500 TL', '3.600 TL').replace('10.000 TL', '8.000 TL') + '\nFiyatlara 10 Ocak\'a kadar geçerli %20 indirim uygulandı.';
+    BILGI.fiyat.c[1] = BILGI.fiyat.c[1].replace('1,500 TL', '1,200 TL').replace('4,500 TL', '3,600 TL').replace('10,000 TL', '8,000 TL') + '\nPrices include the 20% discount valid until 10 January.';
+  }
+
   /* Paket önerme soruları */
   var ADIMLAR = [
     { a: 'is', s: ['Ne tür bir işiniz var?', 'What kind of business do you have?'],
@@ -98,6 +108,12 @@
     gelismis: { ad: ['Gelişmiş (4.500 TL)', 'Advanced (4,500 TL)'], n: ['Birden fazla sayfa, galeri ve form bu pakette birlikte geliyor.', 'Several pages, a gallery and a form come together in this package.'] },
     premium: { ad: ['Premium (10.000 TL)', 'Premium (10,000 TL)'], n: ['İçeriği kendiniz panelden değiştirmek için veritabanı ve yönetim paneli gerekir. Bunlar yalnızca bu pakette var.', 'Editing content yourself needs a database and an admin panel. Only this package has them.'] }
   };
+
+  if (window.ES && ES.indirimVar) {
+    PAKET.baslangic.ad = ['Başlangıç (1.200 TL)', 'Starter (1,200 TL)'];
+    PAKET.gelismis.ad = ['Gelişmiş (3.600 TL)', 'Advanced (3,600 TL)'];
+    PAKET.premium.ad = ['Premium (8.000 TL)', 'Premium (8,000 TL)'];
+  }
 
   /* ---- Metin eşleştirme ---- */
   function sade(s) {
