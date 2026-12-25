@@ -44,6 +44,11 @@
 <div class="grid-bg" aria-hidden="true"></div>
 <div id="cursor" aria-hidden="true"></div>
 
+<!-- Yılbaşı indirimi: 10 Ocak 2027 gecesi kendiliğinden gizlenir -->
+<style>.indirim{position:relative;z-index:2;display:block;background:#c9211c;color:#fff;text-align:center;padding:11px 5%;font-weight:600;font-size:.95rem;line-height:1.4}.indirim[hidden]{display:none}.indirim b{text-decoration:underline;text-underline-offset:3px;white-space:nowrap}.indirim .en,html[lang=en] .indirim .tr{display:none}html[lang=en] .indirim .en{display:inline}@media print{.indirim{display:none}}</style>
+<a class="indirim" id="indirim" href="#paketler" data-noi18n hidden><span class="tr">Yılbaşına özel tüm paketlerde %20 indirim, 10 Ocak'a kadar. <b>Paketleri gör</b></span><span class="en" lang="en">New Year offer: 20% off all packages until 10 January. <b>See packages</b></span></a>
+<script>if(Date.now()<Date.parse('2027-01-11T00:00:00+03:00'))document.getElementById('indirim').hidden=false</script>
+
 <header class="nav">
   <a class="brand" href="#ust" lang="en">Eymen Studio</a>
   <nav class="menu" id="menu" aria-label="Ana menü">
