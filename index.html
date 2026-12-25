@@ -124,8 +124,8 @@
     </div>
     <div class="stats reveal">
       <div><strong>3-5 gün</strong><span>Standart teslim (iş günü)</span></div>
-      <div><strong>1.500 TL</strong><span>Başlangıç fiyatı</span></div>
-      <div><strong>6</strong><span>Gezilebilir örnek site</span></div>
+      <div><strong data-baslangic data-noi18n>1.500 TL</strong><span>Başlangıç fiyatı</span></div>
+      <div><strong>7</strong><span>Gezilebilir örnek site</span></div>
       <div><strong>0 TL</strong><span>Gizli ücret</span></div>
     </div>
   </div>
@@ -139,11 +139,16 @@
     <div class="filters" role="group" aria-label="Sektöre göre filtrele">
       <button class="chip" type="button" data-filter="hepsi" aria-pressed="true">Hepsi</button>
       <button class="chip" type="button" data-filter="restoran" aria-pressed="false">Restoran</button>
+      <button class="chip" type="button" data-filter="konaklama" aria-pressed="false">Konaklama</button>
       <button class="chip" type="button" data-filter="hizmet" aria-pressed="false">Hizmet</button>
       <button class="chip" type="button" data-filter="kurumsal" aria-pressed="false">Kurumsal</button>
       <button class="chip" type="button" data-filter="kisisel" aria-pressed="false">Kişisel</button>
     </div>
     <div class="work-grid">
+      <a class="work genis reveal" data-cat="konaklama" href="demolar/otel.html">
+        <div class="shot"><img src="img/demo-otel.webp" width="1280" height="800" loading="lazy" alt="Butik otel sitesinin ekran görüntüsü"></div>
+        <div class="work-info"><small>Yeni örnek</small><h3>Örnek Butik Otel Sitesi</h3><p>Misafir oda ve tarih seçer, toplam fiyatı anında görür, müsaitlik sorar.</p><span class="go">Siteyi gez</span></div>
+      </a>
       <a class="work reveal" data-cat="restoran" href="demolar/kafe.html">
         <div class="shot"><img src="img/demo-kafe.webp" width="1280" height="800" loading="lazy" alt="Kafe sitesinin ekran görüntüsü"></div>
         <div class="work-info"><small>Restoran</small><h3>Örnek Kafe Sitesi</h3><p>Filtrelenebilir menü ve rezervasyon formu içeren tek sayfa site.</p><span class="go">Siteyi gez</span></div>
@@ -170,6 +175,18 @@
       </a>
     </div>
     <p class="note">Bu siteler tanıtım amaçlı örneklerdir; içlerindeki işletmeler ve kişiler kurgudur.</p>
+    <div class="fark reveal" id="fark">
+      <h3>Aynı kafe, iki site</h3>
+      <p>Çizgiyi sürükleyin, farkı görün.</p>
+      <div class="fark-kutu" id="farkKutu">
+        <div class="fs yeni" aria-hidden="true" data-noi18n><div class="fs-ust"><b>Köşe Kahve</b><span>Menü</span><span>Konum</span><i>Ara</i></div><div class="fs-orta"><strong>Taze kahve,<br>sakin köşe.</strong><em>Her gün 09.00 - 23.00</em><i>Menüyü gör</i></div><div class="fs-alt"><span>Filtre kahve <b>95 TL</b></span><span>Cheesecake <b>160 TL</b></span><span>Kahvaltı <b>320 TL</b></span></div></div>
+        <div class="fs eski" aria-hidden="true" data-noi18n><div class="fe-ust">*** KÖŞE KAHVE SİTESİNE HOŞ GELDİNİZ ***</div><div class="fe-menu">Anasayfa | Hakkımızda | Vizyonumuz | Galeri | Linkler | İletişim</div><div class="fe-orta"><p>İşletmemiz uzun yıllardır siz değerli misafirlerimize kaliteli hizmet anlayışı ile hizmet vermektedir. İşletmemiz uzun yıllardır siz değerli misafirlerimize kaliteli hizmet anlayışı ile hizmet vermektedir. İşletmemiz uzun yıllardır siz değerli misafirlerimize kaliteli hizmet anlayışı ile hizmet vermektedir. </p><div>Resim yüklenemedi</div><p>İşletmemiz uzun yıllardır siz değerli misafirlerimize kaliteli hizmet anlayışı ile hizmet vermektedir. İşletmemiz uzun yıllardır siz değerli misafirlerimize kaliteli hizmet anlayışı ile hizmet vermektedir. İşletmemiz uzun yıllardır siz değerli misafirlerimize kaliteli hizmet anlayışı ile hizmet vermektedir. </p></div><div class="fe-alt">Bu site en iyi 1024x768 çözünürlükte görüntülenir. Son güncelleme: 2011</div></div>
+        <span class="fark-et sol">Önce</span><span class="fark-et sag">Sonra</span>
+        <div class="fark-cizgi" aria-hidden="true"></div>
+        <input type="range" id="farkAyar" min="0" max="100" value="50" aria-label="Eski ve yeni site arasında kaydır">
+      </div>
+      <p class="note">Örnek görüntüdür, kafe kurgudur.</p>
+    </div>
   </div>
 </section>
 
@@ -182,7 +199,7 @@
       <div class="plan">
         <h3>Başlangıç</h3>
         <p class="desc">Küçük işletmeler ve tanıtım siteleri için.</p>
-        <div class="price">1.500 TL</div>
+        <div class="price" data-fiyat="1500" data-noi18n>1.500 TL</div>
         <ul><li>Tek sayfa tasarım</li><li>Mobil uyumlu yapı</li><li>Temel iletişim bölümü</li></ul>
         <a class="btn" href="#iletisim" data-plan="baslangic">Bu Paketi Seç</a>
       </div>
@@ -190,14 +207,14 @@
         <span class="tag">Popüler</span>
         <h3>Gelişmiş</h3>
         <p class="desc">Kurumsal görünüm isteyen büyüyen işletmeler için.</p>
-        <div class="price">4.500 TL</div>
+        <div class="price" data-fiyat="4500" data-noi18n>4.500 TL</div>
         <ul><li>3-4 sayfa tasarım</li><li>Galeri ve portfolyo alanı</li><li>İletişim formu</li><li>Animasyonlu geçişler</li></ul>
         <a class="btn" href="#iletisim" data-plan="gelismis">Bu Paketi Seç</a>
       </div>
       <div class="plan">
         <h3>Premium</h3>
         <p class="desc">Veritabanı destekli ve özel sistemler için.</p>
-        <div class="price">10.000 TL</div>
+        <div class="price" data-fiyat="10000" data-noi18n>10.000 TL</div>
         <ul><li>Veritabanı entegrasyonu</li><li>Özel yönetim paneli</li><li>Gelişmiş 3D arayüz</li><li>3 ay destek</li></ul>
         <a class="btn" href="#iletisim" data-plan="premium">Bu Paketi Seç</a>
       </div>
@@ -247,6 +264,7 @@
         <strong id="total" data-noi18n>1.500 TL</strong>
         <p id="tip" data-noi18n>Bu seçim Başlangıç paketine denk geliyor.</p>
       </div>
+      <p class="calc-not" id="calcNot" data-noi18n hidden></p>
       <a class="btn solid" href="#iletisim" id="calcQuote">Bu seçimle teklif iste</a>
     </div>
   </div>
@@ -398,6 +416,7 @@
 
 <script src="js/ceviri.js"></script>
 <script src="js/ortak.js"></script>
+<script src="js/indirim.js"></script>
 <script src="js/anasayfa.js"></script>
 <script src="js/asistan.js"></script>
 </body>
