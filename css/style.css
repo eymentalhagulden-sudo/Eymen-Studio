@@ -86,6 +86,7 @@ h1 .outline{color:transparent;-webkit-text-stroke:1.5px var(--soft)}
 /* Bölümler */
 section{padding:110px 6%;text-align:center}
 section.tight{padding-top:0}
+.ask{margin:-28px 0 36px}
 .label{color:var(--dim);letter-spacing:3px;text-transform:uppercase;font-size:.75rem;margin-bottom:14px}
 h2{font-size:clamp(1.9rem,4.5vw,3.2rem);font-weight:700;letter-spacing:-1px;line-height:1.15;margin-bottom:16px;text-wrap:balance}
 .lead{color:var(--soft);max-width:600px;margin:0 auto 52px}
@@ -200,7 +201,7 @@ form{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 footer{padding:34px 6%;color:var(--dim);font-size:.85rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px 28px;border-top:1px solid var(--line)}
 footer nav{display:flex;gap:22px;flex-wrap:wrap}
 footer a:hover{color:var(--fg)}
-.top{position:fixed;right:20px;bottom:20px;z-index:40;width:48px;height:48px;border:0;background:var(--fg);color:var(--bg);font-size:1.2rem;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .3s,transform .3s,visibility .3s}
+.top{display:grid;place-items:center;position:fixed;right:20px;bottom:84px;z-index:40;width:48px;height:48px;border:0;background:var(--fg);color:var(--bg);font-size:1.2rem;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .3s,transform .3s,visibility .3s}
 .top.on{opacity:1;visibility:visible;transform:none}
 
 /* Yazı sayfaları */
@@ -222,7 +223,7 @@ footer a:hover{color:var(--fg)}
 .checks output{display:block;padding:12px 0;font-weight:600}
 .cta{border-top:1px solid var(--line2);margin-top:56px;padding-top:36px}
 
-@media(max-width:1060px){
+@media(max-width:1240px){
   .cube3d{display:none}
   .burger{display:grid}
   .nav>.btn{display:none}
@@ -265,3 +266,52 @@ footer a:hover{color:var(--fg)}
 @media print{.nav,.top,.grid-bg,#cursor,.progress,.marquee{display:none}.js .reveal{opacity:1;transform:none}}
 .wa{margin-top:16px}
 .wa[hidden]{display:none}
+
+/* Çalışma ilkeleri */
+.rules{display:grid;grid-template-columns:1fr 1fr;gap:0 60px;text-align:left;margin-top:36px}
+.rules div{border-top:1px solid var(--line2);padding:24px 0 32px}
+.rules dt{font-size:1.25rem;font-weight:700;margin-bottom:6px}
+.rules dd{color:var(--soft)}
+
+/* Site kontrolü */
+.check{display:block;max-width:900px;margin:auto;text-align:left;border-top:1px solid var(--line2)}
+.check fieldset{border:0;border-bottom:1px solid var(--line2);padding:16px 0;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.check legend{float:left;flex:1 1 340px;padding-right:16px}
+.check label{position:relative;cursor:pointer}
+.check input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.check label span{display:grid;place-items:center;min-height:44px;padding:6px 16px;border:1px solid var(--line2);color:var(--soft);font-size:.9rem}
+.check label:hover span{border-color:var(--fg)}
+.check input:checked+span{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.check input:focus-visible+span{outline:2px solid var(--fg);outline-offset:3px}
+.check-out{padding-top:28px}
+.check-out strong{display:block;font-size:2.8rem;font-weight:800;line-height:1.1;margin-bottom:8px}
+.check-out strong:empty{display:none}
+.check-out p{color:var(--soft)}
+.check-out ul{margin:14px 0 24px 22px}
+.check-out li{margin-bottom:6px}
+.check-out .btn[hidden]{display:none}
+
+/* Asistan */
+.as-ac{position:fixed;right:20px;bottom:20px;z-index:45;min-height:48px;padding:0 20px;border:1px solid var(--bg);background:var(--fg);color:var(--bg);font-weight:600}
+.as-ac:hover{background:var(--bg);color:var(--fg);border-color:var(--fg)}
+.as-ac[hidden],.as-kutu[hidden]{display:none}
+.as-kutu{position:fixed;right:20px;bottom:20px;z-index:70;width:min(390px,calc(100vw - 24px));height:min(600px,calc(100vh - 100px));height:min(600px,calc(100dvh - 100px));padding:0;text-align:left;display:flex;flex-direction:column;background:var(--s1);border:1px solid var(--dim);box-shadow:0 18px 50px rgba(0,0,0,.4)}
+.as-bas{display:flex;justify-content:space-between;align-items:center;padding:12px 8px 12px 18px;border-bottom:1px solid var(--line2)}
+.as-bas strong{display:block;line-height:1.3}
+.as-bas small{color:var(--dim)}
+.as-kapat{width:44px;height:44px;border:0;background:none;font-size:1.6rem;line-height:1}
+.as-akis{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px;overscroll-behavior:contain}
+.as-akis:focus-visible{outline-offset:-3px}
+.as-balon{max-width:88%;padding:11px 14px;background:var(--s2);align-self:flex-start;font-size:.95rem}
+.as-balon p{white-space:pre-line;overflow-wrap:anywhere}
+.as-balon.ben{align-self:flex-end;background:var(--fg);color:var(--bg)}
+.as-bag{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:6px}
+.as-bag a{display:inline-block;padding:6px 0;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.as-oneri{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 12px}
+.as-oneri .chip{padding:8px 13px;font-size:.87rem;color:var(--fg);text-align:left}
+.as-form{display:flex;gap:0;border-top:1px solid var(--line2)}
+.as-form input{flex:1;min-width:0;border:0;background:var(--bg);padding:14px 16px;font-size:16px;border-radius:0}
+.as-form input:focus-visible{outline-offset:-3px}
+.as-form button{width:54px;border:0;background:var(--fg);color:var(--bg);font-size:1.2rem}
+@media(max-width:700px){.top{display:none}.as-ac{right:12px;bottom:12px}.rules{grid-template-columns:1fr}.check legend{flex-basis:100%;padding:0 0 4px}.check label{flex:1}.as-kutu{right:12px;bottom:12px}}
+@media print{.as-ac,.as-kutu{display:none}}
