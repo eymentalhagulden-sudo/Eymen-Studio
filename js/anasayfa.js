@@ -37,6 +37,7 @@
     ['ad', 'ulasim', 'mesaj'].forEach(function (id) { hata(id, ''); });
     $('status').textContent = '';
     hesapla();
+    kontrolYaz();
   }
 
   /* ---- Hesaplayıcı ---- */
@@ -126,6 +127,51 @@
   $('copyMsg').addEventListener('click', function () { if (gecerli()) kopyala(metin(), 'Mesaj kopyalandı.'); });
   $('copyMail').addEventListener('click', function () { kopyala(MAIL, 'Adres kopyalandı.'); });
 
+  /* ---- Başka bölümlerden formu doldurma (asistan, site kontrolü) ---- */
+  ES.formDoldur = function (veri) {
+    if (veri.paket) $('paket').value = veri.paket;
+    // Ziyaretçinin yazdığını silme, altına ekle.
+    var eski = $('mesaj').value.trim();
+    if (veri.mesaj && eski.indexOf(veri.mesaj) < 0) $('mesaj').value = (eski ? eski + '\n\n' : '') + veri.mesaj;
+    hata('mesaj', '');
+    $('status').textContent = t('Bilgiler forma eklendi. Adınızı ve size ulaşabileceğim bir bilgiyi yazıp gönderin.');
+    $('iletisim').scrollIntoView();
+    $('ad').focus({ preventScroll: true });
+  };
+
+  /* ---- Site kontrolü ---- */
+  var ONERI = [
+    "SSL sertifikası kurulmalı ve http adresi https adresine yönlenmeli.",
+    "Sayfalar telefon ekranına göre yeniden düzenlenmeli.",
+    "Büyük fotoğraflar küçültülmeli, gereksiz eklentiler kaldırılmalı.",
+    "Telefon numarası dokununca arayan bir bağlantı olmalı.",
+    "Bilgiler güncellenmeli ve Google'daki bilgilerle aynı olmalı.",
+    "Sayfa başlıkları düzeltilmeli, site Search Console'a eklenmeli.",
+    "Paylaşım görseli ve açıklaması eklenmeli.",
+    "Alan adı hesabının sizin adınıza olduğu doğrulanmalı."
+  ];
+  function kontrolEksik() {
+    return ONERI.filter(function (_, i) { var c = $('kontrolForm').querySelector('[name=k' + i + ']:checked'); return c && c.value !== '0'; });
+  }
+  function kontrolYaz() {
+    var n = $('kontrolForm').querySelectorAll('input:checked').length, bitti = n === ONERI.length, eksik = kontrolEksik();
+    $('kPuan').textContent = bitti ? (n - eksik.length) + ' / ' + n : '';
+    $('kYorum').textContent = !n ? t('Soruları cevapladıkça sonuç burada görünecek.')
+      : !bitti ? t('{x} soruyu cevapladınız, {y} soru kaldı.').replace('{x}', n).replace('{y}', ONERI.length - n)
+      : t(!eksik.length ? 'Temel konularda eksik görünmüyor. Bilgileri güncel tutmaya devam edin.'
+        : eksik.length <= 3 ? 'Birkaç düzeltmeyle toparlanır. Şunlara bakın:' : 'Siteniz müşteri kaçırıyor olabilir. Önce şunlara bakın:');
+    $('kListe').textContent = '';
+    if (bitti) eksik.forEach(function (x) { var li = document.createElement('li'); li.textContent = t(x); $('kListe').appendChild(li); });
+    $('kTeklif').textContent = t('Eksikleri teklif formuna ekle');
+    $('kTeklif').hidden = !(bitti && eksik.length);
+  }
+  $('kontrolForm').addEventListener('change', kontrolYaz);
+  $('kontrolForm').addEventListener('submit', function (e) { e.preventDefault(); });
+  $('kTeklif').addEventListener('click', function (e) {
+    e.preventDefault();
+    ES.formDoldur({ mesaj: t('Site kontrolü sonucum') + ' (' + $('kPuan').textContent + '):\n' + kontrolEksik().map(function (x) { return '- ' + t(x); }).join('\n') });
+  });
+
   /* ---- Portfolyo filtresi ---- */
   $$('.chip[data-filter]').forEach(function (b) {
     b.addEventListener('click', function () {
@@ -191,5 +237,11 @@
   }
 
   $('lang').addEventListener('click', function () { dilAyarla(!en); ES.yaz('es-dil', en ? 'en' : 'tr'); });
-  if (ES.oku('es-dil') === 'en') dilAyarla(true); else hesapla();
+  if (ES.oku('es-dil') === 'en') dilAyarla(true); else { hesapla(); kontrolYaz(); }
+  // Rehber sayfasındaki asistandan gelindiyse formu doldur.
+  try {
+    var gelen = JSON.parse(sessionStorage.getItem('es-form'));
+    sessionStorage.removeItem('es-form');
+    if (gelen) ES.formDoldur(gelen);
+  } catch (e) {}
 })();
